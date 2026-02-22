@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Items - ShareX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <video class="video-bg" autoplay muted loop playsinline>
+    <source src="animation.mp4" type="video/mp4">
+</video>
+
+<div class="video-overlay"></div>
+
+    
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-icon">📦</span>
+                        <span class="logo-text">ShareX</span>
+                    </a>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="dashboard.html" class="nav-link active">Browse Items</a>
+                    <a href="#" class="nav-link">My Items</a>
+                </nav>
+                <div class="nav-actions">
+                    <!-- <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                    </button> -->
+                    <button class="btn btn-primary" id="openListItemModal">+ List Item</button>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard">
+        <div class="container">
+            <!-- Search and Filter Bar -->
+            <div class="search-bar">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search items by name, description..."
+                        class="search-input"
+                    >
+                </div>
+                <select id="categoryFilter" class="category-filter">
+                    <option value="All">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Books">Books</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Stationery">Stationery</option>
+                    <option value="Musical">Musical Instruments</option>
+                    <option value="Other">Other</option>
+                </select>
+                <select id="sortFilter" class="sort-filter">
+                    <option value="newest">Newest First</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                </select>
+            </div>
+
+            <!-- Results Count -->
+            <div class="results-header">
+                <h2 id="resultsCount">Loading items...</h2>
+            </div>
+
+            <!-- Items Grid -->
+            <div class="items-grid" id="itemsGrid">
+                <!-- Items will be dynamically loaded here -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">🔍</div>
+                <h3>No items found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Item Detail Modal -->
+    <div class="modal" id="itemModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Item details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- List Item Modal -->
+    <div class="modal" id="listItemModal">
+        <div class="modal-overlay" id="listItemModalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="closeListItemModal">&times;</button>
+            <div class="modal-body">
+                <h2 class="modal-title">List a New Item</h2>
+                <form class="list-item-form" id="listItemForm">
+                    <div class="form-group">
+                        <label for="itemName">Item Name</label>
+                        <input 
+                            type="text" 
+                            id="itemName" 
+                            placeholder="e.g., MacBook Pro 2020"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemCategory">Category</label>
+                        <select id="itemCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Books">Books</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Stationery">Stationery</option>
+                            <option value="Musical">Musical Instruments</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemDescription">Description</label>
+                        <textarea 
+                            id="itemDescription" 
+                            rows="4" 
+                            placeholder="Describe your item, its condition, and any important details..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemPrice">Price per Day (₹)</label>
+                            <input 
+                                type="number" 
+                                id="itemPrice" 
+                                min="0" 
+                                step="10"
+                                placeholder="50"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="itemAvailability">Availability</label>
+                            <select id="itemAvailability" required>
+                                <option value="Available">Available Now</option>
+                                <option value="Unavailable">Currently Unavailable</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemImage">Image URL (optional)</label>
+                        <input 
+                            type="url" 
+                            id="itemImage" 
+                            placeholder="https://example.com/image.jpg"
+                        >
+                        <span class="form-hint">Enter a direct image URL or leave blank for default</span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelListItem">Cancel</button>
+                        <button type="submit" class="btn btn-primary">List Item</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 ShareX</p>
+               <p>Made with ❤️ by Tomhackers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
